@@ -33,6 +33,7 @@ agent = [
     "langchain>=1.4",
     "langchain-mcp-adapters>=0.3",
     "langchain-anthropic>=1.0",
+    "python-dotenv>=1.0",
 ]
 
 [project.urls]

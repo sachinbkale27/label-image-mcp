@@ -3,6 +3,9 @@
 Model is set with LABEL_AGENT_MODEL as "<provider>:<model>", e.g.
 "anthropic:claude-sonnet-5-5" (default), "openai:gpt-4.1" or "ollama:llama3.1".
 The provider's LangChain package must be installed (langchain-anthropic ships with the agent extra).
+
+Settings such as ANTHROPIC_API_KEY can live in a .env file instead of being exported each time;
+see load_env_files(). Variables already set in the environment always win.
 """
 
 from __future__ import annotations
@@ -10,6 +13,7 @@ from __future__ import annotations
 import asyncio
 import os
 import sys
+from pathlib import Path
 
 from langchain.chat_models import init_chat_model
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -19,6 +23,25 @@ from langgraph.graph import START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 
 DEFAULT_MODEL = "anthropic:claude-sonnet-5-5"
+
+# mcp-server/.env when running from a source checkout (git-ignored); absent in an installed package.
+SOURCE_ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
+
+
+def load_env_files() -> list[Path]:
+    """Load settings from .env files, first match per variable wins, exported variables win over all.
+
+    Order: $LABEL_ENV_FILE, then .env in the current directory, then mcp-server/.env in a source checkout.
+    """
+    from dotenv import load_dotenv
+
+    candidates = [Path(p) for p in [os.environ.get("LABEL_ENV_FILE")] if p] + [Path.cwd() / ".env", SOURCE_ENV_FILE]
+    loaded = []
+    for path in dict.fromkeys(p.resolve() for p in candidates):
+        if path.is_file():
+            load_dotenv(path, override=False)
+            loaded.append(path)
+    return loaded
 
 SYSTEM_PROMPT = """You help users manage images and annotations in the Image Label app.
 Coordinates are image pixels with the origin at the top-left; check an image's width and height before annotating.
@@ -77,6 +100,7 @@ async def repl() -> None:
 
 
 def main() -> None:
+    load_env_files()
     asyncio.run(repl())
 
 

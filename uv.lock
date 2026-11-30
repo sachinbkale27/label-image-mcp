@@ -748,7 +748,7 @@ wheels = [
 
 [[package]]
 name = "label-image-mcp"
-version = "0.3.1"
+version = "0.9.0"
 source = { editable = "." }
 dependencies = [
     { name = "httpx" },
@@ -764,6 +764,7 @@ agent = [
     { name = "langchain-anthropic" },
     { name = "langchain-mcp-adapters" },
     { name = "langgraph" },
+    { name = "python-dotenv" },
 ]
 
 [package.dev-dependencies]
@@ -783,6 +784,7 @@ requires-dist = [
     { name = "mcp", specifier = ">=1.24,<2" },
     { name = "pillow", specifier = ">=10.0" },
     { name = "pydantic", specifier = ">=2.0" },
+    { name = "python-dotenv", marker = "extra == 'agent'", specifier = ">=1.0" },
 ]
 provides-extras = ["agent"]
 

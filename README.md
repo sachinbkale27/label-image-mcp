@@ -266,6 +266,7 @@ label-image-agent
 |---|---|---|
 | `LABEL_AGENT_MODEL` | `anthropic:claude-sonnet-5-5` | Model as `provider:model`, e.g. `openai:gpt-4.1` or `ollama:llama3.1` (install `langchain-openai` / `langchain-ollama`) |
 | `LABEL_MCP_URL` | unset | Connect to a running HTTP server instead of starting one |
+| `LABEL_ENV_FILE` | unset | A `.env` file to read settings from (e.g. `ANTHROPIC_API_KEY`). Also read: `.env` in the current directory, and `mcp-server/.env` in a source checkout. Exported variables win. |
 
 ## Development
 
