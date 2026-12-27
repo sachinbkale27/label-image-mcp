@@ -6,6 +6,10 @@ and the change is listed here under **Changed** or **Removed**.
 
 ## 0.9.1 (2026-12-27)
 
+### Added
+- The agent (`label-image-agent`) reads settings such as `ANTHROPIC_API_KEY` from a `.env` file. Variables
+  already set in the environment win.
+
 ### Security
 - Pillow 13.0 or newer is required (was 10.0): it fixes published advisories in image decoding and encoding,
   some of them critical.

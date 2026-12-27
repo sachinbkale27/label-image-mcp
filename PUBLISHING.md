@@ -23,8 +23,9 @@ git subtree push --prefix mcp-server mcp-public main
 
 1. Bump the version in `pyproject.toml`, `server.json` (both `version` fields) and
    `manifest.json`. `tests/test_metadata.py` fails if they disagree.
-2. Push with `git subtree push` (above), then tag the public repo:
-   `git tag v0.1.1 && git push mcp-public v0.1.1`, or create the tag on GitHub.
+2. Push with `git subtree push` (above), then tag the public repo's commit, or create the tag on GitHub:
+   `git fetch mcp-public && git tag v0.1.1 mcp-public/main && git push mcp-public v0.1.1`.
+   Don't leave out `mcp-public/main`: the tag would point at the private repo's commit and publish its history.
 3. The `Release` workflow tests, publishes to PyPI, publishes `server.json` to the MCP Registry,
    and attaches the `.mcpb` Claude Desktop extension to a GitHub release.
 
