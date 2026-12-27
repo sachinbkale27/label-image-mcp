@@ -4,6 +4,17 @@ All notable changes to Histopathology Annotation MCP (`label-image-mcp`). Versio
 [semantic versioning](https://semver.org): until 1.0, a minor version (0.x.0) may change or remove tools,
 and the change is listed here under **Changed** or **Removed**.
 
+## 0.9.1 (2026-12-27)
+
+### Security
+- Pillow 13.0 or newer is required (was 10.0): it fixes published advisories in image decoding and encoding,
+  some of them critical.
+- Raised the minimum versions of `mcp` (1.30), `pydantic` (2.4) and, for the agent, `langchain-anthropic`
+  (1.4.6) and `python-dotenv` (1.2.2) past their published advisories.
+
+### Changed
+- Python 3.11 or newer is required: Pillow 13 dropped Python 3.10, which has reached end-of-life.
+
 ## 0.9.0 (2026-11-01)
 
 ### Added
