@@ -1,4 +1,4 @@
-# Histopathology Annotation MCP
+# Image Annotation MCP (with full demo): Labels Any Object, Auto-Detection, Histopathology Slides, QC, Standard Export Formats
 
 <!-- mcp-name: io.github.sachinbkale27/label-image-mcp -->
 
